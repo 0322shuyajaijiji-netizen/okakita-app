@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Grammar Questions - NEXT STAGE</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f7f6;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 10px;
+        }
+        .chapter {
+            background: #fff;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .chapter-title {
+            font-size: 1.5em;
+            color: #e67e22;
+            border-left: 5px solid #e67e22;
+            padding-left: 10px;
+            margin-bottom: 20px;
+        }
+        .question-block {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ccc;
+        }
+        .question-text {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        .options {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .options li {
+            margin-bottom: 5px;
+            padding: 5px 10px;
+            background: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 4px;
+        }
+        .correct {
+            color: #27ae60;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .explanation, .translation, .one-point {
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .one-point {
+            color: #2980b9;
+            font-weight: bold;
+        }
+        @media print {
+            body { background-color: #fff; }
+            .chapter { box-shadow: none; border: 1px solid #ddd; }
+        }
+    </style>
+</head>
+<body>
+    <h1>English Grammar Practice Questions</h1>
+    <div id="content">
+        <!-- Questions will be injected here or pre-rendered -->
+    </div>
+
+    <script>
+        const chapters = [
+            {
+                id: "tense",
+                title: "Chapter 1: 時制 (Tense)",
+                questions: [
+                    { id: "t1", question: "Glen and Wilma usually (　　　) their washing on weekends.", options: ["are done", "do", "have been doing", "have done"], correct: 1, explanation: "習慣を表す現在形なので do が正しい。", translation: "グレンとウィルマはふだん、週末に洗濯をします。", onePoint: "usuallyなどの頻度を表す副詞がある時は現在形を疑いましょう。" },
+                    { id: "t2", question: "“What did you do last night?” “I watched TV, practiced the piano, and (　　　) my homework.”", options: ["did", "have done", "would do", "do"], correct: 0, explanation: "過去の出来事なので過去形 did を使う。", translation: "「昨夜は何をしましたか？」「テレビを見て、ピアノを練習して、宿題をしました。」", onePoint: "過去の動作を並べる時はすべて過去形に揃えます。" },
+                    { id: "t3", question: "If you turn left and go straight, you (　　　) the station on your right.", options: ["are found", "found", "have found", "will find"], correct: 3, explanation: "条件文で未来の結果を表すため will find を使う。", translation: "左に曲がって真っ直ぐ行けば、右手に駅が見えますよ。", onePoint: "if節（もし〜なら）の中は現在形ですが、結果を述べる主節は未来形になります。" },
+                    { id: "t4", question: "When Tom came home, Mary (　　　) a book in the living room.", options: ["has read", "is reading", "reads", "was reading"], correct: 3, explanation: "過去のある時点で進行中だった動作なので過去進行形 was reading。", translation: "トムが帰宅したとき、メアリーは居間で本を読んでいました。", onePoint: "「〜した時、ちょうど〜していた」はwhen+過去形, 過去進行形のコンビが多いです。" },
+                    { id: "t5", question: "I (　　　) for a trading company in Tokyo at this time next year.", options: ["have been working", "will be working", "have worked", "was working"], correct: 1, explanation: "未来のある時点で進行中の動作なので未来進行形 will be working。", translation: "来年の今ごろ、私は東京の商社で働いているでしょう。", onePoint: "at this time next yearのような「未来の特定の瞬間」は未来進行形が馴染みます。" },
+                    { id: "t6", question: "Listen! I (　　　) a funny noise outside.", options: ["hear", "am hearing", "had been hearing", "had heard"], correct: 0, explanation: "知覚動詞 hear は通常進行形にしないので現在形。", translation: "聞いて！外で変な音が聞こえるよ。", onePoint: "状態を表す動詞（know, like, hearなど）は進行形にしないのが原則です。" },
+                    { id: "t7", question: "We (　　　) each other since we met in junior high school six years ago.", options: ["were known", "were knowing", "have known", "have been knowing"], correct: 2, explanation: "since があるため現在完了 have known。", translation: "私たちは6年前に中学で会って以来、お互いを知っています。", onePoint: "since（〜以来）は現在完了形（継続）の強力なヒントです。" },
+                    { id: "t8", question: "“Are John and Mary still living in New York?” “No, they (　　　) to Dallas.”", options: ["are just moved", "had just moved", "have just moved", "will just move"], correct: 2, explanation: "「ちょうど〜したところ」は現在完了 have just moved。", translation: "「ジョンとメアリーはまだニューヨークに住んでいますか？」「いいえ、ちょうどダラスへ引っ越したところです。」", onePoint: "just（ちょうど）は完了を表す現在完了形と一緒に使われます。" },
+                    { id: "t9", question: "Next Sunday he (　　　) in Kobe for three years.", options: ["has stayed", "stays", "will stay", "will have stayed"], correct: 3, explanation: "未来のある時点までの継続なので未来完了 will have stayed。", translation: "次の日曜日で、彼は神戸に3年滞在したことになります。", onePoint: "未来のある時点までの期間（for ...）を言う時は未来完了を使います。" },
+                    { id: "t10", question: "When we arrived at the hotel, the wedding (　　　) already.", options: ["started", "starts", "had started", "has started"], correct: 2, explanation: "過去のある時点より前なので過去完了 had started。", translation: "私たちがホテルに到着したとき、結婚式はすでに始まっていました。", onePoint: "到着した（過去）時点で既に終わっていたので、さらに過去（大過去）を表す had を使います。" },
+                    { id: "t11", question: "When I went back to the town I (　　　) eight years before, everything was different.", options: ["was leaving", "have left", "had left", "was left"], correct: 2, explanation: "8年前にすでに去っていたので過去完了 had left。", translation: "8年前に去った町に戻ったとき、すべてが変わっていました。", onePoint: "beforeがあると過去完了が使われやすいです。" },
+                    { id: "t12", question: "Sandy (　　　) in the library when I saw her two hours ago.", options: ["has studied", "was studying", "has been studying", "is studying"], correct: 1, explanation: "過去のある時点で進行中なので過去進行形。", translation: "2時間前に私が見たとき、サンディは図書館で勉強していました。", onePoint: "特定の過去の瞬間での動作は進行形にします。" },
+                    { id: "t13", question: "I haven’t seen Tom for a long time. When (　　　) him last?", options: ["have you seen", "had you seen", "do you see", "did you see"], correct: 3, explanation: "last があるため過去形 did you see が正しい。", translation: "トムに長い間会っていません。最後に彼に会ったのはいつですか？", onePoint: "When疑問文では現在完了形を使わないのが原則です。" },
+                    { id: "t14", question: "I have just (　　　) to the airport to see my friends off.", options: ["been", "gone", "come", "arrived"], correct: 0, explanation: "行って戻ってきた場合は have been を使う。", translation: "友達を見送りに空港へ行ってきたところです。", onePoint: "have gone toだと「行ってしまって今はここにいない」になります。" },
+                    { id: "t15", question: "Mary is absent today. She (　　　) to Hokkaido.", options: ["comes", "has been", "has gone", "has arrived"], correct: 2, explanation: "行ってまだ戻っていないので has gone。", translation: "メアリーは今日欠席です。彼女は北海道へ行ってしまいました。", onePoint: "「今はもういない」という結果を含みます。" },
+                    { id: "t16", question: "I (　　　) for a present for my teacher since last week, but I can’t find one.", options: ["had been looking", "have been looking", "am looking", "was looking"], correct: 1, explanation: "since があるので現在完了進行形 have been looking。", translation: "先週からずっと先生へのプレゼントを探していますが、見つかりません。", onePoint: "動作の継続を強調したいときは完了進行形を使います。" },
+                    { id: "t17", question: "We (　　　) for nearly thirty minutes when the train arrived.", options: ["had been waiting", "have been waiting", "have waited", "will have waited"], correct: 0, explanation: "到着前までの継続なので過去完了進行形。", translation: "列車が到着したとき、私たちは30分近くずっと待っていました。", onePoint: "「過去のある時点までずっと〜していた」を表します。" },
+                    { id: "t18", question: "We (　　　) each other since we entered this college.", options: ["are knowing", "knew", "have known", "would know"], correct: 2, explanation: "since により現在完了 have known。", translation: "この大学に入学して以来、私たちはお互いを知っています。", onePoint: "knowは状態動詞なので進行形にしません。" },
+                    { id: "t19", question: "I’ll be at home watching TV until (　　　).", options: ["you come back", "you be back", "you will be back", "you will have been back"], correct: 0, explanation: "時・条件節では未来のことでも現在形。", translation: "あなたが帰ってくるまで、私は家でテレビを見ています。", onePoint: "untilの後ろは未来のことでも現在形にします。" },
+                    { id: "t20", question: "When I (　　　) a thousand English words, will I be able to read an English newspaper?", options: ["am learning", "have learned", "will have learned", "will learn"], correct: 1, explanation: "完了した条件を表すので現在完了 have learned。", translation: "1000個の英単語を覚えたら、英字新聞が読めるようになるでしょうか？", onePoint: "未来完了の意味でも時制の一致で現在完了になります。" },
+                    { id: "t21", question: "Can you give me a call when you (　　　) at the airport?", options: ["arrive", "arrived", "will arrive", "are arrived"], correct: 0, explanation: "when節内は未来でも現在形。", translation: "空港に到着したら電話をくれますか？", onePoint: "「〜するとき」という副詞節のルールです。" },
+                    { id: "t22", question: "Mr. Tanaka is out now, and I don’t know when he (　　　) in the office.", options: ["will be back", "is back", "is being back", "be back"], correct: 0, explanation: "いつ戻るかという名詞節なので will が必要。", translation: "田中さんは今外出しています。いつオフィスに戻るか分かりません。", onePoint: "名詞節のwhenにはwillが使えます。" },
+                    { id: "t23", question: "We will go to the open market tomorrow if the weather (　　　) nice.", options: ["will have been", "is", "were", "had been"], correct: 1, explanation: "if節（条件）内は未来でも現在形。", translation: "もし明日天気が良ければ、オープンマーケットに行きましょう。", onePoint: "副詞節のifではwillを使いません。" },
+                    { id: "t24", question: "She is not sure if he (　　　) to today’s welcome party for the overseas students.", options: ["comes", "had come", "will come", "would come"], correct: 2, explanation: "「〜かどうか」という名詞節なので will を使う。", translation: "彼女は、彼が今日の留学生歓迎会に来るかどうか確信がありません。", onePoint: "名詞節のifにはwillが使えます。" },
+                    { id: "t25", question: "Will you hand this message to her when she (　　　) home?", options: ["will come", "came", "comes", "is coming"], correct: 2, explanation: "when節内は未来でも現在形。", translation: "彼女が家に帰ってきたら、このメッセージを渡してくれますか？", onePoint: "副詞節の時制ルールを再確認しましょう。" },
+                    { id: "t26", question: "Last year I gave him a book for his birthday, but at the party next week I (　　　) him a CD.", options: ["am going to give", "give", "have given", "will have given"], correct: 0, explanation: "未来の予定なので be going to。", translation: "去年は彼の誕生日に本をあげましたが、来週のパーティーではCDをあげるつもりです。", onePoint: "決まっている予定はbe going toが適しています。" }
+                ]
+            },
+            {
+                id: "passive",
+                title: "Chapter 2: 受動態 (Passive Voice)",
+                questions: [
+                    { id: "p1", question: "“This temple is beautiful. How old is it?” “It (　　　) in 1343.”", options: ["was built", "built", "was building", "build"], correct: 0, explanation: "受動態。1343年なので過去形 was built。", translation: "「このお寺は美しいですね。どれくらい古いのですか？」「1343年に建てられました。」", onePoint: "be + 過去分詞 で「〜される」。" },
+                    { id: "p2", question: "The music at the dance was very loud and (　　　) from far away.", options: ["can hear", "can have heard", "could be heard", "could be hearing"], correct: 2, explanation: "受動態。過去なので could be heard。", translation: "ダンスパーティーの音楽はとても大きく、遠くからでも聞こえました。", onePoint: "助動詞の受動態は「助動詞 + be + 過去分詞」。" },
+                    { id: "p3", question: "The temperature in the refrigerator (　　　) low so that the food there will not go bad.", options: ["should kept", "should be kept", "should keeping", "should be keeping"], correct: 1, explanation: "受動態。べきであるの should を伴う。", translation: "食品が傷まないように、冷蔵庫の温度は低く保たれるべきです。", onePoint: "keep O C の受動態は O be kept C です。" },
+                    { id: "p4", question: "I have to find a policeman as soon as possible because my bag (　　　).", options: ["has been stealing", "has been stolen", "has stolen", "was being stolen"], correct: 1, explanation: "完了の受動態 has been stolen。", translation: "バッグが盗まれてしまったので、できるだけ早く警察官を見つけなければなりません。", onePoint: "現在完了の受動態は have been p.p. です。" },
+                    { id: "p5", question: "While the presentation (　　　), the teachers were taking notes.", options: ["was being given", "has been given", "was giving", "gave"], correct: 0, explanation: "進行形の受動態 was being given。", translation: "プレゼンテーションが行われている間、先生方はメモを取っていました。", onePoint: "進行形の受動態は be being p.p. です。" },
+                    { id: "p6", question: "On his way home, Taro was (　　　) a stranger.", options: ["spoken at", "spoken to by", "spoken by", "spoken with by"], correct: 1, explanation: "speak to の塊を受動態にする。", translation: "家に帰る途中、タロウは見知らぬ人に話しかけられました。", onePoint: "群動詞は前置詞を落とさないよう注意。" },
+                    { id: "p7", question: "He has never (　　　) Alaska.", options: ["been heard from since he left for", "heard from been since he left for", "been hearing from since he left for", "heard since he left from for"], correct: 0, explanation: "hear from の受動態。", translation: "アラスカに向けて出発して以来、彼からは一度も連絡がありません。", onePoint: "特殊な受動態表現です。" },
+                    { id: "p8", question: "To tell the truth, I’m not much (　　　) in your story.", options: ["interest", "interesting", "interestingly", "interested"], correct: 3, explanation: "人の感情は過去分詞で表す。", translation: "実を言うと、あなたの話にはあまり興味がありません。", onePoint: "be interested in は定番です。" },
+                    { id: "p9", question: "She was caught (　　　) home.", options: ["in a shower on her way", "on her way in a shower", "in her way on a shower", "on a shower in her way"], correct: 0, explanation: "be caught in a shower（雨にあう）。", translation: "彼女は帰宅途中ににわか雨にあいました。", onePoint: "by以外の前置詞を使う例です。" }
+                ]
+            }
+            // ... more chapters could be added here
+        ];
+
+        const container = document.getElementById('content');
+        chapters.forEach(chapter => {
+            const chapterDiv = document.createElement('div');
+            chapterDiv.className = 'chapter';
+            
+            const title = document.createElement('div');
+            title.className = 'chapter-title';
+            title.textContent = chapter.title;
+            chapterDiv.appendChild(title);
+
+            chapter.questions.forEach((q, index) => {
+                const qBlock = document.createElement('div');
+                qBlock.className = 'question-block';
+
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.textContent = `${index + 1}. ${q.question}`;
+                qBlock.appendChild(qText);
+
+                const optionsList = document.createElement('ul');
+                optionsList.className = 'options';
+                q.options.forEach((opt, i) => {
+                    const li = document.createElement('li');
+                    li.textContent = `(${i + 1}) ${opt}`;
+                    optionsList.appendChild(li);
+                });
+                qBlock.appendChild(optionsList);
+
+                const correct = document.createElement('div');
+                correct.className = 'correct';
+                correct.textContent = `正解: (${q.correct + 1}) ${q.options[q.correct]}`;
+                qBlock.appendChild(correct);
+
+                const trans = document.createElement('div');
+                trans.className = 'translation';
+                trans.textContent = `和訳: ${q.translation}`;
+                qBlock.appendChild(trans);
+
+                const expl = document.createElement('div');
+                expl.className = 'explanation';
+                expl.textContent = `解説: ${q.explanation}`;
+                qBlock.appendChild(expl);
+
+                const point = document.createElement('div');
+                point.className = 'one-point';
+                point.textContent = `One Point: ${q.onePoint}`;
+                qBlock.appendChild(point);
+
+                chapterDiv.appendChild(qBlock);
+            });
+
+            container.appendChild(chapterDiv);
+        });
+    </script>
+</body>
+</html>
